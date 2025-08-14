@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">
+            <div class="logo-container">
+                <img src="imagen/white-Photoroom.png" alt="ImagenyDeporte Logo">
+                <span>ImagenyDeporte</span>
+            </div>
+        </a>
+    </header>
+
+    <div class="auth-container">
+        <div class="profile-card">
+            <h2 id="userName">Hola, Usuario</h2>
+            <p>Aquí puedes gestionar la información de tu cuenta.</p>
+            <button id="logoutBtn" class="checkout-btn">Cerrar Sesión</button>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = localStorage.getItem('currentUser');
+            if (user) {
+                document.getElementById('userName').textContent = `Hola, ${user}`;
+            } else {
+                window.location.href = 'login.html'; // Redirige si no está logueado
+            }
+        });
+    </script>
+</body>
+</html>

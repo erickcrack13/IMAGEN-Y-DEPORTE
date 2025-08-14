@@ -1,0 +1,378 @@
+/* Paleta de colores */
+:root {
+    --primary-color: #2c3e50; /* Azul oscuro */
+    --accent-color: #2ecc71; /* Verde vibrante */
+    --text-color: #ecf0f1;
+    --background-color: #f4f7f9;
+    --dark-bg: #34495e;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-dark: rgba(0, 0, 0, 0.3);
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+
+    /* Nuevos estilos de fondo */
+    background-image: url('image_7fbfce.jpg');
+    background-color: #1a1a1a; /* Color de fondo oscuro para mezclar */
+    background-size: cover; /* La imagen cubre todo el fondo */
+    background-attachment: fixed; /* La imagen se mantiene fija al hacer scroll */
+    background-position: center;
+    background-blend-mode: multiply; /* Mezcla el color de fondo con la imagen para un efecto oscuro */
+
+    color: var(--primary-color);
+}
+
+.header {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px var(--shadow-dark);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-container img {
+    /* Aquí se define el tamaño del logo */
+    width: 120px;
+    height: 30px;
+}
+
+.logo-container span {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.search-bar {
+    display: flex;
+    gap: 10px;
+}
+
+#searchInput {
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    width: 300px;
+}
+
+.search-btn, .checkout-btn {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.search-btn:hover, .checkout-btn:hover {
+    background-color: #27ae60;
+}
+
+.main-content {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.sidebar {
+    width: 200px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px var(--shadow-light);
+}
+
+.category-list {
+    list-style: none;
+    padding: 0;
+}
+
+.category-list a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: var(--primary-color);
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.3s;
+}
+
+.category-list a:hover {
+    background-color: #f0f0f0;
+}
+
+.product-grid {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 10px var(--shadow-light);
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 15px;
+}
+
+.product-info h3 {
+    margin: 0 0 10px;
+}
+
+.product-info p {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    font-weight: bold;
+    margin: 0 0 10px;
+}
+
+.add-to-cart-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #34495e;
+}
+
+.cart-container {
+    position: relative;
+}
+
+.cart-dropdown {
+    display: block;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 350px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px var(--shadow-dark);
+    padding: 20px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.cart-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.cart-dropdown h3 {
+    margin: 0 0 15px;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+}
+
+#cartItems {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 15px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    color: #555;
+    transition: background-color 0.3s ease;
+}
+
+.cart-item:hover {
+    background-color: #f9f9f9;
+}
+
+.remove-item-btn {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.remove-item-btn:hover {
+    color: #c0392b;
+}
+
+.cart-total-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 2px solid #eee;
+}
+
+.cart-total-container p {
+    margin: 0;
+}
+
+.cart-total-container .cart-total {
+    color: var(--accent-color);
+}
+
+.checkout-btn {
+    width: 100%;
+    margin-top: 20px;
+    font-size: 1.1rem;
+    padding: 12px;
+}
+
+.no-products {
+    grid-column: 1 / -1; /* Ocupa todo el ancho del grid */
+    text-align: center;
+    padding: 50px;
+    font-size: 1.2em;
+    color: #666;
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .search-bar {
+        width: 100%;
+    }
+    #searchInput {
+        width: 100%;
+    }
+    .main-content {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+    }
+    .cart-dropdown {
+        width: 90%;
+        top: 100%;
+        right: 5%;
+        left: 5%;
+    }
+}
+
+/* ================== ESTILOS DE AUTENTICACIÓN ================== */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px); /* Altura de la ventana menos el header */
+    padding: 20px;
+}
+
+.auth-form, .profile-card {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.auth-form h2, .profile-card h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.auth-form button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.auth-form button:hover {
+    background-color: #34495e;
+}
+
+.auth-form p {
+    margin-top: 20px;
+    color: #888;
+}
+
+.auth-form p a {
+    color: var(--accent-color);
+    font-weight: bold;
+}

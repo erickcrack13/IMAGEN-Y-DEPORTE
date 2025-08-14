@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImagenyDeporte - Tienda Online</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">
+            <div class="logo-container">
+                <img src="imagen/white-Photoroom.png" alt="ImagenyDeporte Logo">
+                <span>ImagenyDeporte</span>
+            </div>
+        </a>
+        
+        <div class="search-bar-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar productos...">
+            <button class="search-btn">🔍</button>
+        </div>
+
+        <div class="header-actions">
+            <a href="#" class="profile-link">👤</a>
+            <a href="index.html" class="admin-link active">Tienda</a>
+            <a href="nosotros.html" class="admin-link">Nosotros</a>
+            <a href="gestion.html" class="admin-link">Admin</a>
+            <div class="cart-container">
+                <button id="cartBtn" class="cart-btn">
+                    🛒 (<span id="cartCount">0</span>)
+                </button>
+                <div id="cartDropdown" class="cart-dropdown">
+                    <h4>Carrito de Compras</h4>
+                    <ul id="cartItems"></ul>
+                    <div class="cart-total">
+                        <strong>Total:</strong> $<span id="cartTotal">0.00</span>
+                    </div>
+                    <button class="checkout-btn">Finalizar Compra</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <aside class="sidebar">
+            <h3 class="sidebar-title">Categorías</h3>
+            <ul class="category-list">
+                <li><a href="#" class="category-link active" data-category="all">Todos los Productos</a></li>
+                <li><a href="#" class="category-link" data-category="deportes">Uniformes de Deportes</a></li>
+                <li><a href="#" class="category-link" data-category="preescolar">Uniformes Preescolares</a></li>
+                <li><a href="#" class="category-link" data-category="gomas">Gomas Deportivas</a></li>
+                <li><a href="#" class="category-link" data-category="dtf">Impresiones DTF</a></li>
+                <li><a href="#" class="category-link" data-category="medallas">Medallas Personalizadas</a></li>
+                <li><a href="#" class="category-link" data-category="diplomas">Diplomas</a></li>
+                <li><a href="#" class="category-link" data-category="carteles">Carteles Publicitarios</a></li>
+                <li><a href="#" class="category-link" data-category="medicos">Uniformes de Médico</a></li>
+                <li><a href="#" class="category-link" data-category="ninos">Para Niños</a></li>
+                <li><a href="#" class="category-link" data-category="adultos">Para Adultos</a></li>
+            </ul>
+        </aside>
+
+        <section class="product-grid" id="productGrid">
+            </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

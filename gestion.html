@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Tienda - ImagenyDeporte</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">
+            <div class="logo-container">
+                <img src="imagen/white-Photoroom.png" alt="ImagenyDeporte Logo">
+                <span>ImagenyDeporte</span>
+            </div>
+        </a>
+        
+        <div class="search-bar-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar productos...">
+            <button class="search-btn">🔍</button>
+        </div>
+
+        <div class="header-actions">
+            <a href="#" class="profile-link">👤</a>
+            <a href="index.html" class="admin-link">Tienda</a>
+            <a href="nosotros.html" class="admin-link">Nosotros</a>
+            <a href="gestion.html" class="admin-link active">Admin</a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="management-container">
+            <div class="management-card">
+                <h2>Gestión de Productos</h2>
+                
+                <div class="product-form-container">
+                    <h3>Agregar / Editar Producto</h3>
+                    <form id="productForm">
+                        <input type="hidden" id="productId">
+                        <div class="form-group">
+                            <label for="productName">Nombre:</label>
+                            <input type="text" id="productName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productPrice">Precio:</label>
+                            <input type="number" id="productPrice" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productImage">URL de la Imagen:</label>
+                            <input type="text" id="productImage" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productCategory">Categoría:</label>
+                            <select id="productCategory" required>
+                                <option value="" disabled selected>Selecciona una categoría</option>
+                                <option value="deportes">Uniformes de Deportes</option>
+                                <option value="preescolar">Uniformes Preescolares</option>
+                                <option value="gomas">Gomas Deportivas</option>
+                                <option value="dtf">Impresiones DTF</option>
+                                <option value="medallas">Medallas Personalizadas</option>
+                                <option value="diplomas">Diplomas</option>
+                                <option value="carteles">Carteles Publicitarios</option>
+                                <option value="medicos">Uniformes de Médico</option>
+                                <option value="ninos">Para Niños</option>
+                                <option value="adultos">Para Adultos</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="productSizes">Tallas Disponibles (separadas por coma):</label>
+                            <input type="text" id="productSizes">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Guardar Producto</button>
+                            <button type="button" class="btn btn-secondary" id="cancelEditBtn" style="display:none;">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="product-list-container">
+                    <h3>Lista de Productos</h3>
+                    <table class="product-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Precio</th>
+                                <th>Categoría</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="management-card order-management">
+                <h2>Gestión de Pedidos</h2>
+                <div class="orders-container">
+                    <p id="noOrdersMessage" class="no-orders-msg" style="display: none;">No hay pedidos en espera.</p>
+                    <div id="ordersList" class="orders-list">
+                        </div>
+                    <button id="clearOrdersBtn" class="btn btn-danger clear-orders-btn" style="display:none;">Limpiar todos los pedidos</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="gestion.js"></script>
+</body>
+</html>
